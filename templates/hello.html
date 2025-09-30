@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Hello</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 600px; margin: auto; }
+        .token { word-break: break-all; }
+        button { padding: 8px 12px; }
+        input { padding: 8px; width: 100%; margin-bottom: 8px; }
+        .card { border: 1px solid #ddd; padding: 16px; border-radius: 8px; }
+    </style>
+    <script>
+        async function callHello() {
+            const token = localStorage.getItem('access');
+            const out = document.getElementById('output');
+            if (!token) {
+                out.textContent = 'Please login first to obtain a token.';
+                return;
+            }
+            const res = await fetch('/api/hello/', { headers: { 'Authorization': 'Bearer ' + token } });
+            const text = await res.text();
+            out.textContent = res.status + ' ' + res.statusText + ' -> ' + text;
+        }
+    </script>
+ </head>
+<body>
+    <div class="container">
+        <h1>HELLO WORLD</h1>
+        <p>This button calls an authenticated, per-user rate limited API (5/min).</p>
+        <button onclick="callHello()">Call HELLO API</button>
+        <pre id="output" class="card" style="margin-top:12px;"></pre>
+
+        <p style="margin-top:24px;">Quick links: <a href="/signup/">Signup</a> • <a href="/login/">Login</a></p>
+    </div>
+</body>
+</html>
+
+
